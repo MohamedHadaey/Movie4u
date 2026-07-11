@@ -1,0 +1,8 @@
+<div class="poster-image" [class.is-loaded]="isLoaded" [class.is-error]="isErrored">
+  <div *ngIf="!isLoaded && !isErrored" class="poster-image__skeleton" aria-hidden="true"></div>
+  <img *ngIf="src && !isErrored" [src]="src" [alt]="alt" [class]="imageClass" [class.poster-image__img--hidden]="!isLoaded"
+    (load)="onLoad()" (error)="onError()">
+  <div *ngIf="isErrored" class="poster-image__fallback" aria-hidden="true">
+    <i class="fa-solid fa-image"></i>
+  </div>
+</div>

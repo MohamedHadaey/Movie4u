@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { TrendingService } from '../trending.service';
-import { NgxSpinnerService } from 'ngx-spinner';
+import { finalize } from 'rxjs';
 
 @Component({
   selector: 'app-people',
@@ -8,60 +8,40 @@ import { NgxSpinnerService } from 'ngx-spinner';
   styleUrls: ['./people.component.scss'],
 })
 export class PeopleComponent implements OnInit {
-  constructor(
-    private _TrendingService: TrendingService,
-    private spinner: NgxSpinnerService
-  ) {}
+  constructor(private _TrendingService: TrendingService) {}
 
   imgPrifix: string = 'https://image.tmdb.org/t/p/w500';
   trendingPeople: any[] = [];
-
-  changePage(eventInfo: any) {
-    this.spinner.show();
-    this.currentPage = eventInfo.target.innerHTML;
-    this._TrendingService
-      .getTrending('person', this.currentPage)
-      .subscribe((response) => {
-        this.trendingPeople = response.results;
-        this.spinner.hide();
-      });
-  }
   currentPage: number = 1;
+  isLoading: boolean = false;
 
-  getNextPage() {
-    this.currentPage++;
-    this.spinner.show();
-    this._TrendingService
-      .getTrending('person', this.currentPage)
-      .subscribe((response) => {
-        this.trendingPeople = response.results;
-      });
-    this.spinner.hide();
+  changePage(page: number): void {
+    this.currentPage = page;
+    this.getTrendingPeople(this.currentPage);
   }
 
-  getPrviousPage() {
+  getNextPage(): void {
+    this.currentPage++;
+    this.getTrendingPeople(this.currentPage);
+  }
+
+  getPrviousPage(): void {
     if (this.currentPage == 1) {
       return;
-    } else {
-      this.currentPage--;
-      this.spinner.show();
-      this._TrendingService
-        .getTrending('person', this.currentPage)
-        .subscribe((response) => {
-          this.trendingPeople = response.results;
-        });
-      this.spinner.hide();
     }
+
+    this.currentPage--;
+    this.getTrendingPeople(this.currentPage);
   }
 
-  getTrendingPeople(pageNum: any) {
-    this.spinner.show();
+  getTrendingPeople(pageNum: any): void {
+    this.isLoading = true;
     this._TrendingService
       .getTrending('person', pageNum)
+      .pipe(finalize(() => this.isLoading = false))
       .subscribe((response) => {
         this.trendingPeople = response.results;
       });
-    this.spinner.hide();
   }
 
   ngOnInit(): void {

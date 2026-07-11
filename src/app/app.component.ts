@@ -9,6 +9,5 @@ import disableDevtool from 'disable-devtool';
 export class AppComponent {
   title = 'movie-app';
   constructor(){
-    disableDevtool();
   }
 }

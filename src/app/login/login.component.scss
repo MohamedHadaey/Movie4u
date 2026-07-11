@@ -1,0 +1,25 @@
+.password-field {
+  position: relative;
+}
+
+.password-field .form-control {
+  padding-right: 76px;
+}
+
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 42px;
+  transform: translateY(-50%);
+  border: 0;
+  background: transparent;
+  color: #6c757d;
+  padding: 0;
+  line-height: 1;
+  z-index: 3;
+}
+
+.password-toggle:focus {
+  outline: none;
+  color: #0d6efd;
+}

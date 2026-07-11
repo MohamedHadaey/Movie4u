@@ -1,0 +1,5 @@
+<div class="empty-state text-center d-flex flex-column align-items-center justify-content-center">
+  <img src="assets/images/empty state.png" [alt]="imageAlt" class="empty-state__image img-fluid">
+  <h3 class="empty-state__title mt-3 mb-2">{{ title }}</h3>
+  <p *ngIf="message" class="empty-state__message mb-0">{{ message }}</p>
+</div>

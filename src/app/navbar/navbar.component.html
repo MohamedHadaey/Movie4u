@@ -1,6 +1,3 @@
-<ngx-spinner bdColor="rgba(0, 0, 0, 0.8)" size="medium" color="#fff" type="pacman" [fullScreen]="true">
-  <h4 style="color: white;font-weight: bold;"> Loading... </h4>
-</ngx-spinner>
 <nav class="navbar navbar-expand-lg fixed-top m-0 p-0 rounded">
   <div class="container">
     <a class="navbar-brand me-2 fw-bold" routerLink="home">Movie4u</a>
@@ -30,12 +27,9 @@
         </li>
       </ul>
       <ul class="social list-unstyled d-flex pt-3 me-5 my-0">
-        <li  *ngIf="isLogin" class="me-3 h4"><a routerLink="search"><i class="fa-solid fa-magnifying-glass"></i></a></li>
-        <li class="me-3 h4"><a target="_blank" href="https://www.facebook.com/mohamed.hadaey"><i
-              class="fa-brands fa-facebook-square"></i></a></li>
-        <li class="me-3 h4"><a target="blank" href="https://www.instagram.com/mohamed_hadaey/"><i
-              class="fa-brands fa-instagram"></i></a></li>
-        <li class="me-3 h4"><a target="_blank" href=""><i class="fa-brands fa-twitter"></i></a></li>
+        <li *ngIf="isLogin" class="me-3 h6"><a class="nav-icon-link search-icon" routerLink="search" routerLinkActive="active" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></a></li>
+        <li *ngIf="isLogin" class="me-3 h6"><a class="nav-icon-link favourite-icon" routerLink="favourite" routerLinkActive="active" aria-label="Favourite"><i class="fa-solid fa-heart"></i></a></li>
+        <li *ngIf="isLogin" class="me-3 h6"><a class="nav-icon-link watchlist-icon" routerLink="watchlist" routerLinkActive="active" aria-label="Watchlist"><i class="fa-solid fa-bookmark"></i></a></li>
       </ul>
       <ul class="list-unstyled d-flex pt-2 my-0">
         <li *ngIf="!isLogin" routerLinkActive="active" routerLink="login" class="pt-2">Login</li>
@@ -49,10 +43,10 @@
             </button>
             <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
               <li>
-                <h5>{{userDetails.first_name}} {{userDetails.last_name}}</h5>
+                <h5>{{ userDetails.name || userDetails.UserName }}</h5>
               </li>
               <li>
-                <p>{{userDetails.email}} </p>
+                <p>{{ userDetails.email }}</p>
               </li>
               <li *ngIf="isLogin"><button class="btn btn-primary" (click)='logOut()'>LogOut</button></li>
             </ul>

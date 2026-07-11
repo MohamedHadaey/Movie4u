@@ -8,11 +8,12 @@
     </div>
   </div>
   <div class="results my-5 h-100" >
-    <div *ngIf="resultMoviesTrending==null && resultTvshowsTrending==null"> <h3 class="my-5">There is no items <br> please search with movie or tv shows name....</h3> </div>
-    <div class="row mb-5">
+    <app-empty-state *ngIf="resultMoviesTrending==null && resultTvshowsTrending==null && !isMovieLoading && !isTvLoading" title="No results yet" message="Search with a movie or TV show name to see matching results."></app-empty-state>
+    <app-loading *ngIf="isMovieLoading" message="Searching movies..."></app-loading>
+    <div class="row mb-5" *ngIf="!isMovieLoading">
       <div *ngFor="let trendSearch of resultMoviesTrending " class=" col-sm-6 col-md-3 col-lg-2 my-2">
         <div class="cart">
-          <img [src]="imgPrifix+trendSearch.poster_path" class="img-fluid" alt="{{trendSearch.title}}">
+          <app-poster-image [src]="imgPrifix+trendSearch.poster_path" [alt]="trendSearch.title"></app-poster-image>
           <div class="layer1">
             <ul>
               <li><span><i class="fa fa-star"></i></span>{{trendSearch.vote_average}}</li>
@@ -27,10 +28,11 @@
         <h3 class="h6 mt-2 text-center">{{trendSearch.title}}</h3>
       </div>
     </div>
-    <div class="row mb-5">
+    <app-loading *ngIf="isTvLoading" message="Searching TV shows..."></app-loading>
+    <div class="row mb-5" *ngIf="!isTvLoading">
       <div *ngFor="let trendSearch of resultTvshowsTrending " class=" col-sm-6 col-md-3 col-lg-2 my-2">
         <div class="cart">
-          <img [src]="imgPrifix+trendSearch.poster_path" class="img-fluid" alt="{{trendSearch.name}}">
+          <app-poster-image [src]="imgPrifix+trendSearch.poster_path" [alt]="trendSearch.name"></app-poster-image>
           <div class="layer1">
             <ul>
               <li><span><i class="fa fa-star"></i></span>{{trendSearch.vote_average}}</li>

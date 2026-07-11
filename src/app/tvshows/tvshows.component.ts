@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { TrendingService } from '../trending.service';
-import { NgxSpinnerService } from 'ngx-spinner';
+import { finalize } from 'rxjs';
 
 @Component({
   selector: 'app-tvshows',
@@ -8,61 +8,40 @@ import { NgxSpinnerService } from 'ngx-spinner';
   styleUrls: ['./tvshows.component.scss'],
 })
 export class TvshowsComponent implements OnInit {
-  constructor(
-    private _TrendingService: TrendingService,
-    private spinner: NgxSpinnerService
-  ) {}
+  constructor(private _TrendingService: TrendingService) {}
 
   imgPrifix: string = 'https://image.tmdb.org/t/p/w500';
   trendingTvShows: any[] = [];
-
-  changePage(eventInfo: any) {
-    this.spinner.show();
-    this.currentPage = eventInfo.target.innerHTML;
-    this._TrendingService
-      .getTrending('tv', this.currentPage)
-      .subscribe((response) => {
-        this.trendingTvShows = response.results;
-        this.spinner.hide();
-      });
-  }
-
   currentPage: number = 1;
+  isLoading: boolean = false;
 
-  getNextPage() {
-    this.currentPage++;
-    this.spinner.show();
-    this._TrendingService
-      .getTrending('tv', this.currentPage)
-      .subscribe((response) => {
-        this.trendingTvShows = response.results;
-      });
-    this.spinner.hide();
+  changePage(page: number): void {
+    this.currentPage = page;
+    this.getTrendingTvShows(this.currentPage);
   }
 
-  getPrviousPage() {
+  getNextPage(): void {
+    this.currentPage++;
+    this.getTrendingTvShows(this.currentPage);
+  }
+
+  getPrviousPage(): void {
     if (this.currentPage == 1) {
       return;
-    } else {
-      this.currentPage--;
-      this.spinner.show();
-      this._TrendingService
-        .getTrending('tv', this.currentPage)
-        .subscribe((response) => {
-          this.trendingTvShows = response.results;
-        });
-      this.spinner.hide();
     }
+
+    this.currentPage--;
+    this.getTrendingTvShows(this.currentPage);
   }
 
-  getTrendingTvShows(pageNum: any) {
-    this.spinner.show();
+  getTrendingTvShows(pageNum: any): void {
+    this.isLoading = true;
     this._TrendingService
-      .getTrending('tv', this.currentPage)
+      .getTrending('tv', pageNum)
+      .pipe(finalize(() => this.isLoading = false))
       .subscribe((response) => {
         this.trendingTvShows = response.results;
       });
-    this.spinner.hide();
   }
 
   ngOnInit(): void {

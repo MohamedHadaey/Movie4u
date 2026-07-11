@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { TrendingService } from '../trending.service';
-import { NgxSpinnerService } from 'ngx-spinner';
+import { finalize } from 'rxjs';
 
 @Component({
   selector: 'app-movies',
@@ -8,60 +8,39 @@ import { NgxSpinnerService } from 'ngx-spinner';
   styleUrls: ['./movies.component.scss'],
 })
 export class MoviesComponent implements OnInit {
-  constructor(
-    private _TrendingService: TrendingService,
-    private spinner: NgxSpinnerService
-  ) {}
+  constructor(private _TrendingService: TrendingService) {}
 
   imgPrifix: string = 'https://image.tmdb.org/t/p/w500';
   trendingMovies: any[] = [];
-
-  changePage(eventInfo: any) {
-    this.currentPage = eventInfo.target.innerHTML;
-    this.spinner.show();
-    this._TrendingService
-      .getTrending('movie', this.currentPage)
-      .subscribe((response) => {
-        this.trendingMovies = response.results;
-      });
-      this.spinner.hide();
-  }
-
   currentPage: number = 1;
+  isLoading: boolean = false;
 
-  getNextPage() {
-    this.currentPage++;
-    this.spinner.show();
-    this._TrendingService
-      .getTrending('movie', this.currentPage)
-      .subscribe((response) => {
-        this.trendingMovies = response.results;
-      });
-      this.spinner.hide();
+  changePage(page: number): void {
+    this.currentPage = page;
+    this.getTrendingMovies(this.currentPage);
   }
 
-  getPrviousPage() {
+  getNextPage(): void {
+    this.currentPage++;
+    this.getTrendingMovies(this.currentPage);
+  }
+
+  getPrviousPage(): void {
     if (this.currentPage == 1) {
       return;
-    } else {
-      this.currentPage--;
-      this.spinner.show();
-      this._TrendingService
-        .getTrending('movie', this.currentPage)
-        .subscribe((response) => {
-          this.trendingMovies = response.results;
-        });
-        this.spinner.hide();
     }
+
+    this.currentPage--;
+    this.getTrendingMovies(this.currentPage);
   }
 
-  getTrendingMovies(pageNum: any) {
-    this.spinner.show();
+  getTrendingMovies(pageNum: any): void {
+    this.isLoading = true;
     this._TrendingService
-      .getTrending('movie', this.currentPage)
+      .getTrending('movie', pageNum)
+      .pipe(finalize(() => this.isLoading = false))
       .subscribe((response) => {
         this.trendingMovies = response.results;
-        this.spinner.hide();
       });
   }
 

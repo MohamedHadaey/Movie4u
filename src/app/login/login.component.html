@@ -1,5 +1,7 @@
 <div class="register w-75 m-auto py-5">
   <h2>Login Now</h2>
+  <div *ngIf="error" class="alert alert-danger my-4">{{ error }}</div>
+
   <form [formGroup]="loginForm" (ngSubmit)="submitLoginForm(loginForm)" class="mt-5">
     <div class="my-3">
       <label for="email">
@@ -18,17 +20,23 @@
       <label for="password">
         <h5>Password :</h5>
       </label>
-      <input formControlName="password"
-        [class.is-valid]="loginForm.get('password')?.valid && loginForm.get('password')?.touched"
-        [class.is-invalid]="loginForm.get('password')?.invalid && loginForm.get('password')?.touched" type="password"
-        class="form-control" id="password" autocomplete="off">
+      <div class="password-field">
+        <input formControlName="password"
+          [class.is-valid]="loginForm.get('password')?.valid && loginForm.get('password')?.touched"
+          [class.is-invalid]="loginForm.get('password')?.invalid && loginForm.get('password')?.touched"
+          [type]="showPassword ? 'text' : 'password'" class="form-control" id="password" autocomplete="off">
+        <button type="button" class="password-toggle" (click)="togglePasswordVisibility()"
+          [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'">
+          <i [class]="showPassword ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye'"></i>
+        </button>
+      </div>
       <div class="alert alert-danger mt-2 p-2"
         *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched">
         <p *ngIf="loginForm.get('password')?.errors?.['required']">Password is required</p>
-        <p *ngIf="loginForm.get('password')?.errors?.['pattern']">Password is not valid, must be from 5-15 characters
-        </p>
+        <p *ngIf="loginForm.get('password')?.errors?.['minlength']">Password minlength is 6</p>
+        <p *ngIf="loginForm.get('password')?.errors?.['maxlength']">Password maxlength is 20</p>
       </div>
     </div>
-    <button [disabled]="loginForm.invalid" type="submit" class="btn btn-primary d-block ms-auto mt-4">Login</button>
+    <button [disabled]="loginForm.invalid || loading" type="submit" class="btn btn-primary d-block ms-auto mt-4">{{ loading ? 'Logging in...' : 'Login' }}</button>
   </form>
 </div>

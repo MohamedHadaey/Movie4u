@@ -1,6 +1,5 @@
 import { Component, OnInit } from '@angular/core';
 import { AuthService } from '../auth.service';
-import { NgxSpinnerService } from 'ngx-spinner';
 
 @Component({
   selector: 'app-navbar',
@@ -10,10 +9,7 @@ import { NgxSpinnerService } from 'ngx-spinner';
 export class NavbarComponent implements OnInit {
   isLogin: boolean = false;
   userDetails: any = {};
-  constructor(
-    private _AuthService: AuthService,
-    private spinner: NgxSpinnerService
-  ) {}
+  constructor(private _AuthService: AuthService) {}
 
   ngOnInit(): void {
     // this method used to watch userData contenously
