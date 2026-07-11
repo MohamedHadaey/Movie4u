@@ -1,0 +1,31 @@
+<nav aria-label="Page navigation" class="pagination-shell">
+  <ul class="pagination-list">
+    <li class="pagination-item">
+      <button type="button" class="pagination-control pagination-control--wide" [class.is-disabled]="currentPage==1"
+        [disabled]="currentPage==1" (click)="previousPage()" aria-label="Previous page">
+        <i class="fa-solid fa-arrow-left"></i>
+        <span>Previous</span>
+      </button>
+    </li>
+    <li class="pagination-item pagination-dots" aria-hidden="true">...</li>
+    <li class="pagination-item">
+      <button type="button" class="pagination-control" [class.is-active]="currentPage==1" (click)="selectPage(1)">1</button>
+    </li>
+    <li class="pagination-item">
+      <button type="button" class="pagination-control" [class.is-active]="currentPage==2" (click)="selectPage(2)">2</button>
+    </li>
+    <li class="pagination-item">
+      <button type="button" class="pagination-control" [class.is-active]="currentPage==3" (click)="selectPage(3)">3</button>
+    </li>
+    <li class="pagination-item pagination-dots" aria-hidden="true">...</li>
+    <li *ngIf="currentPage>3" class="pagination-item">
+      <button type="button" class="pagination-control is-active">{{currentPage}}</button>
+    </li>
+    <li class="pagination-item">
+      <button type="button" class="pagination-control pagination-control--wide" (click)="nextPage()" aria-label="Next page">
+        <span>Next</span>
+        <i class="fa-solid fa-arrow-right"></i>
+      </button>
+    </li>
+  </ul>
+</nav>

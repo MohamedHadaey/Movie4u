@@ -15,12 +15,18 @@ import { TvshowsComponent } from './tvshows/tvshows.component';
 import { NotfoundComponent } from './notfound/notfound.component';
 import { PeopleComponent } from './people/people.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { HttpClientModule } from "@angular/common/http";
+import { HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http';
 import { ToastrModule } from 'ngx-toastr';
-import { NgxSpinnerModule } from "ngx-spinner";
 import { BrowserAnimationsModule } from "@angular/platform-browser/animations";
 import { SearchComponent } from './search/search.component';
 import { SavePipe } from './save.pipe';
+import { TokenInterceptor } from './token.interceptor';
+import { EmptyStateComponent } from './empty-state/empty-state.component';
+import { LoadingComponent } from './loading/loading.component';
+import { PaginationComponent } from './pagination/pagination.component';
+import { PosterImageComponent } from './poster-image/poster-image.component';
+import { FavouriteComponent } from './favourite/favourite.component';
+import { WatchlistComponent } from './watchlist/watchlist.component';
 
 @NgModule({
   declarations: [
@@ -38,6 +44,12 @@ import { SavePipe } from './save.pipe';
     PeopleComponent,
     SearchComponent,
     SavePipe,
+    EmptyStateComponent,
+    LoadingComponent,
+    PaginationComponent,
+    PosterImageComponent,
+    FavouriteComponent,
+    WatchlistComponent,
 
   ],
   imports: [
@@ -45,7 +57,6 @@ import { SavePipe } from './save.pipe';
     AppRoutingModule,
     ReactiveFormsModule,
     HttpClientModule,
-    NgxSpinnerModule,
     FormsModule,
     BrowserAnimationsModule,
     ToastrModule.forRoot({
@@ -56,7 +67,13 @@ import { SavePipe } from './save.pipe';
       closeButton: true
     })
   ],
-  providers: [],
+  providers: [
+    {
+      provide: HTTP_INTERCEPTORS,
+      useClass: TokenInterceptor,
+      multi: true,
+    },
+  ],
   bootstrap: [AppComponent],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })

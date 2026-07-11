@@ -1,0 +1,38 @@
+.empty-state {
+  width: 100%;
+  min-height: 220px;
+  padding: 24px 12px;
+}
+
+.empty-state__image {
+  max-width: 220px;
+  width: 100%;
+}
+
+.empty-state__title {
+  color: #fff;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.empty-state__message {
+  color: #949cb0;
+  font-size: 17px;
+  line-height: 1.6;
+  max-width: 520px;
+}
+
+@media screen and (max-width: 576px) {
+  .empty-state {
+    min-height: 180px;
+    padding: 18px 8px;
+  }
+
+  .empty-state__image {
+    max-width: 170px;
+  }
+
+  .empty-state__title {
+    font-size: 20px;
+  }
+}

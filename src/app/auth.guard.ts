@@ -14,6 +14,7 @@ import { AuthService } from './auth.service';
 })
 export class AuthGuard implements CanActivate {
   constructor(private _Router: Router, private _AuthService: AuthService) {}
+
   canActivate(
     route: ActivatedRouteSnapshot,
     state: RouterStateSnapshot
@@ -22,11 +23,10 @@ export class AuthGuard implements CanActivate {
     | Promise<boolean | UrlTree>
     | boolean
     | UrlTree {
-    if (this._AuthService.userData.getValue() != null) {
+    if (this._AuthService.isAuthenticated()) {
       return true;
-    } else {
-      this._Router.navigate(['login']);
-      return false;
     }
+
+    return this._Router.createUrlTree(['/login']);
   }
 }

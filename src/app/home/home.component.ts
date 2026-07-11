@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { TrendingService } from '../trending.service';
 import { Router } from '@angular/router';
-import { NgxSpinnerService } from 'ngx-spinner';
+import { forkJoin, finalize } from 'rxjs';
 
 @Component({
   selector: 'app-home',
@@ -11,8 +11,7 @@ import { NgxSpinnerService } from 'ngx-spinner';
 export class HomeComponent implements OnInit {
   constructor(
     private _TrendingService: TrendingService,
-    private _Router: Router,
-    private spinner: NgxSpinnerService
+    private _Router: Router
   ) {}
 
   imgPrifix: string = 'https://image.tmdb.org/t/p/w500';
@@ -20,53 +19,41 @@ export class HomeComponent implements OnInit {
   trendingTvShows: any[] = [];
   trendingPeople: any[] = [];
   error: string = '';
+  isLoading: boolean = false;
 
-  toMovies() {
+  toMovies(): void {
     this._Router.navigate(['/movies']);
   }
 
-  toTvShows() {
+  toTvShows(): void {
     this._Router.navigate(['/tvshows']);
   }
 
-  toPeople() {
+  toPeople(): void {
     this._Router.navigate(['/people']);
   }
 
-  getTrendingMovies(pageNum: any) {
-    this.spinner.show();
-    this._TrendingService.getTrending('movie', pageNum).subscribe(
-      (response) => {
-        this.trendingMovies = response.results.slice(0, 10);
-        this.spinner.hide();
-      },
-
-      // in case of any problem in api link
-      (err) => (this.error = err.message)
-    );
-  }
-
-  getTrendingTvShows(pageNum: any) {
-    this.spinner.show();
-    this._TrendingService.getTrending('tv', pageNum).subscribe((response) => {
-      this.trendingTvShows = response.results.slice(0, 10);
-      this.spinner.hide();
-    });
-  }
-
-  getTrendingPeople(pageNum: any) {
-    this.spinner.show();
-    this._TrendingService
-      .getTrending('person', pageNum)
-      .subscribe((response) => {
-        this.trendingPeople = response.results.slice(0, 10);
+  getHomeTrending(): void {
+    this.isLoading = true;
+    forkJoin({
+      movies: this._TrendingService.getTrending('movie', 1),
+      tvShows: this._TrendingService.getTrending('tv', 1),
+      people: this._TrendingService.getTrending('person', 1),
+    })
+      .pipe(finalize(() => this.isLoading = false))
+      .subscribe({
+        next: (response) => {
+          this.trendingMovies = response.movies.results.slice(0, 10);
+          this.trendingTvShows = response.tvShows.results.slice(0, 10);
+          this.trendingPeople = response.people.results.slice(0, 10);
+        },
+        error: (err) => {
+          this.error = err.message;
+        },
       });
-      this.spinner.hide();
   }
 
   ngOnInit(): void {
-    this.getTrendingMovies(1);
-    this.getTrendingTvShows(1);
-    this.getTrendingPeople(1);
+    this.getHomeTrending();
   }
 }

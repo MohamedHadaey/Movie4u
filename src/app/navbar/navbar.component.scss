@@ -36,6 +36,50 @@
       color: $secondFontColor;
     }
 
+    .nav-icon-link {
+      width: 30px;
+      height: 30px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+      text-decoration: none;
+      transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-icon-link i {
+      color: inherit;
+      font-size: 14px;
+    }
+
+    .nav-icon-link:hover,
+    .nav-icon-link.active {
+      transform: translateY(-2px);
+      border-color: rgba(13, 202, 240, 0.55);
+      background: rgba(13, 202, 240, 0.14);
+      color: #0dcaf0;
+      box-shadow: 0 10px 22px rgba(13, 202, 240, 0.16);
+    }
+
+    .favourite-icon:hover,
+    .favourite-icon.active {
+      border-color: rgba(255, 77, 109, 0.6);
+      background: rgba(255, 77, 109, 0.14);
+      color: #ff4d6d;
+      box-shadow: 0 10px 22px rgba(255, 77, 109, 0.16);
+    }
+
+    .watchlist-icon:hover,
+    .watchlist-icon.active {
+      border-color: rgba(255, 193, 7, 0.6);
+      background: rgba(255, 193, 7, 0.14);
+      color: #ffc107;
+      box-shadow: 0 10px 22px rgba(255, 193, 7, 0.16);
+    }
+
     img {
       width: 30px;
       border-radius: 50%;

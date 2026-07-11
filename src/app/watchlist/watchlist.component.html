@@ -1,0 +1,39 @@
+<div class="home watchlist-page py-5">
+  <h1 class="my-3">Watchlist</h1>
+
+  <app-loading *ngIf="isLoading" message="Loading watchlist..."></app-loading>
+
+  <div *ngIf="error && !isLoading" class="alert alert-danger my-4">{{ error }}</div>
+
+  <ng-container *ngIf="!isLoading && !error">
+    <section class="watchlist-section mb-5">
+      <h2 class="h4 mb-4">Watchlist Movies</h2>
+      <app-empty-state *ngIf="watchlistMovies.length == 0" title="No watchlist movies yet" message="Tap the bookmark on a movie details page to save it here."></app-empty-state>
+      <div class="row mb-5" *ngIf="watchlistMovies.length > 0">
+        <div *ngFor="let movie of watchlistMovies" class="col-sm-6 col-md-3 col-lg-2 my-2">
+          <div class="cart">
+            <app-poster-image [src]="imgPrifix+movie.poster_path" [alt]="movie.title"></app-poster-image>
+            <div class="layer1"><ul><li><span><i class="fa fa-star"></i></span>{{movie.vote_average}}</li></ul></div>
+            <div class="layer2"><a [routerLink]="['/details', movie.id , 'movie']"><span><i class="fa-solid fa-play"></i></span></a></div>
+          </div>
+          <h3 class="h6 mt-2 text-center">{{movie.title}}</h3>
+        </div>
+      </div>
+    </section>
+
+    <section class="watchlist-section">
+      <h2 class="h4 mb-4">Watchlist TV</h2>
+      <app-empty-state *ngIf="watchlistTv.length == 0" title="No watchlist TV shows yet" message="Tap the bookmark on a TV show details page to save it here."></app-empty-state>
+      <div class="row mb-5" *ngIf="watchlistTv.length > 0">
+        <div *ngFor="let tv of watchlistTv" class="col-sm-6 col-md-3 col-lg-2 my-2">
+          <div class="cart">
+            <app-poster-image [src]="imgPrifix+tv.poster_path" [alt]="tv.name"></app-poster-image>
+            <div class="layer1"><ul><li><span><i class="fa fa-star"></i></span>{{tv.vote_average}}</li></ul></div>
+            <div class="layer2"><a [routerLink]="['/details', tv.id , 'tv']"><span><i class="fa-solid fa-play"></i></span></a></div>
+          </div>
+          <h3 class="h6 mt-2 text-center">{{tv.name}}</h3>
+        </div>
+      </div>
+    </section>
+  </ng-container>
+</div>

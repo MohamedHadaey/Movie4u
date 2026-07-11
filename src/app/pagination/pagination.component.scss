@@ -1,0 +1,109 @@
+.pagination-shell {
+  width: fit-content;
+  max-width: 100%;
+  margin: 30px auto 0;
+  padding: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(14px);
+}
+
+.pagination-list {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.pagination-item {
+  display: flex;
+}
+
+.pagination-dots {
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  color: rgba(255, 255, 255, 0.64);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.pagination-control {
+  min-width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.07);
+  color: #eaf6ff;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pagination-control--wide {
+  min-width: 96px;
+  padding: 0 12px;
+}
+
+.pagination-control:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: rgba(13, 202, 240, 0.55);
+  background: rgba(13, 202, 240, 0.16);
+  box-shadow: 0 10px 25px rgba(13, 202, 240, 0.16);
+  cursor: pointer;
+}
+
+.pagination-control.is-active {
+  border-color: rgba(13, 202, 240, 0.9);
+  background: linear-gradient(135deg, rgba(13, 202, 240, 0.95), rgba(36, 113, 244, 0.9));
+  color: #fff;
+  box-shadow: 0 10px 28px rgba(13, 202, 240, 0.26);
+}
+
+.pagination-control.is-disabled,
+.pagination-control:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.pagination-control i {
+  font-size: 12px;
+}
+
+@media screen and (max-width: 576px) {
+  .pagination-shell {
+    width: 100%;
+    padding: 7px;
+    border-radius: 14px;
+  }
+
+  .pagination-list {
+    gap: 5px;
+  }
+
+  .pagination-control {
+    min-width: 32px;
+    height: 34px;
+    border-radius: 10px;
+    font-size: 12px;
+  }
+
+  .pagination-control--wide {
+    min-width: 38px;
+    padding: 0 9px;
+  }
+
+  .pagination-control--wide span {
+    display: none;
+  }
+}

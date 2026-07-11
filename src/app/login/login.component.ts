@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
-import { AuthService } from '../auth.service';
+import { AuthService, LoginRequest } from '../auth.service';
 import { ToastrService } from 'ngx-toastr';
 
 @Component({
@@ -18,30 +18,46 @@ export class LoginComponent implements OnInit {
 
   loading: boolean = false;
   error: string = '';
+  showPassword: boolean = false;
 
   loginForm: FormGroup = new FormGroup({
     email: new FormControl(null, [Validators.required, Validators.email]),
     password: new FormControl(null, [
       Validators.required,
-      Validators.pattern(/^.{5,15}$/),
+      Validators.minLength(6),
+      Validators.maxLength(20),
     ]),
   });
 
-  submitLoginForm(loginForm: FormGroup) {
-    if (loginForm.valid) {
-      this._AuthService.signIn(loginForm.value).subscribe((response) => {
-        if (response.message == 'success') {
-          localStorage.setItem('userToken', response.token);
-          this._AuthService.saveUserData();
-          this.toastr.success('Success');
-          this._Router.navigate(['/home']);
-        } else {
-          this.toastr.error(response.message, 'Failed');
-          this.error = response.errors.email.message;
-        }
-      });
+  togglePasswordVisibility(): void {
+    this.showPassword = !this.showPassword;
+  }
+
+  submitLoginForm(loginForm: FormGroup): void {
+    if (loginForm.invalid) {
+      loginForm.markAllAsTouched();
+      return;
     }
-    this.loginForm.reset();
+
+    this.loading = true;
+    this.error = '';
+
+    this._AuthService.login(loginForm.value as LoginRequest).subscribe({
+      next: (response) => {
+        this.loading = false;
+        this.toastr.success(response.message || 'Success');
+        this.loginForm.reset();
+
+        setTimeout(() => {
+          this._Router.navigate(['/home']);
+        }, 1000);
+      },
+      error: (error) => {
+        this.loading = false;
+        this.error = error.error?.message || error.message || 'Login failed';
+        this.toastr.error(this.error, 'Failed');
+      },
+    });
   }
 
   ngOnInit(): void { }

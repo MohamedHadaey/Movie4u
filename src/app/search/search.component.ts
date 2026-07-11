@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { TrendingService } from '../trending.service';
-import { NgxSpinnerService } from 'ngx-spinner';
+import { finalize } from 'rxjs';
 
 @Component({
   selector: 'app-search',
@@ -9,33 +9,50 @@ import { NgxSpinnerService } from 'ngx-spinner';
 })
 export class SearchComponent implements OnInit {
 
-  constructor( private _TrendingService: TrendingService,
-    private spinner: NgxSpinnerService) { }
+  constructor(private _TrendingService: TrendingService) { }
 
   imgPrifix: string = 'https://image.tmdb.org/t/p/w500';
   moviesSearchArray: any = {};
   tvshowsSearchArray: any = {};
-  movieSearchingWord:string="";
-  tvSearchingWord:string="";
-  resultMoviesTrending:any =null;
-  resultTvshowsTrending:any =null;
+  movieSearchingWord: string = '';
+  tvSearchingWord: string = '';
+  resultMoviesTrending: any = null;
+  resultTvshowsTrending: any = null;
+  isMovieLoading: boolean = false;
+  isTvLoading: boolean = false;
 
-  getMovieSearching(){
-    this._TrendingService.getTrendingMovieBySearch(this.movieSearchingWord).subscribe( (response) => {
+  getMovieSearching(): void {
+    if (!this.movieSearchingWord.trim()) {
+      this.resultMoviesTrending = null;
+      return;
+    }
+
+    this.isMovieLoading = true;
+    this._TrendingService
+      .getTrendingMovieBySearch(this.movieSearchingWord)
+      .pipe(finalize(() => this.isMovieLoading = false))
+      .subscribe((response) => {
         this.moviesSearchArray = response;
         this.resultMoviesTrending = this.moviesSearchArray.results;
-        this.resultMoviesTrending = this.resultMoviesTrending.filter( (elem:any) => elem.poster_path != null )
-
-    } )
+        this.resultMoviesTrending = this.resultMoviesTrending.filter((elem: any) => elem.poster_path != null);
+      });
   }
 
-  getTvshowsSearching(){
-    this._TrendingService.getTrendingTvshowsBySearch(this.tvSearchingWord).subscribe( (response) => {
+  getTvshowsSearching(): void {
+    if (!this.tvSearchingWord.trim()) {
+      this.resultTvshowsTrending = null;
+      return;
+    }
+
+    this.isTvLoading = true;
+    this._TrendingService
+      .getTrendingTvshowsBySearch(this.tvSearchingWord)
+      .pipe(finalize(() => this.isTvLoading = false))
+      .subscribe((response) => {
         this.tvshowsSearchArray = response;
         this.resultTvshowsTrending = this.tvshowsSearchArray.results;
-        this.resultTvshowsTrending = this.resultTvshowsTrending.filter( (elem:any) => elem.poster_path != null )
-
-    } )
+        this.resultTvshowsTrending = this.resultTvshowsTrending.filter((elem: any) => elem.poster_path != null);
+      });
   }
 
   ngOnInit(): void {
